@@ -1,3 +1,5 @@
+package Homework1;
+
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 
@@ -7,7 +9,7 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
-public class GetBooksSteps {
+public class GetBooksSteps1 {
 
     public List<Map<String, Object>> getBooks() {
         RestAssured.baseURI ="https://bookstore.toolsqa.com/";

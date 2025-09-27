@@ -1,3 +1,5 @@
+package Homework1;
+
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
@@ -17,7 +19,7 @@ import static org.testng.Assert.assertTrue;
 public class BookstoreTests {
 
     private RequestSpecification requestSpec;
-    public GetBooksSteps getBooksSteps = new GetBooksSteps();
+    public GetBooksSteps1 getBooksSteps = new GetBooksSteps1();
 
     List<String> authors = Arrays.asList(
             "Richard E. Silverman",
@@ -87,7 +89,7 @@ public class BookstoreTests {
         }
     }
 
-    @Test(dataProvider = "ISBNdataProvider", dataProviderClass = ISBNdataProvider.class)
+    @Test(dataProvider = "Homework1.ISBNdataProvider", dataProviderClass = ISBNdataProvider.class)
     public void testBooksWithDataProvider(String isbn, String author) {
         System.out.println("Testing book with ISBN: " + isbn + " and Author: " + author);
 

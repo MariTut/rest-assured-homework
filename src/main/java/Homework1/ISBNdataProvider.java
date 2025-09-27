@@ -1,3 +1,4 @@
+package Homework1;
 
 import org.testng.annotations.DataProvider;
 import java.util.List;
@@ -5,9 +6,9 @@ import java.util.Map;
 
 public class ISBNdataProvider {
 
-    private final GetBooksSteps getBooksSteps = new GetBooksSteps();
+    private final GetBooksSteps1 getBooksSteps = new GetBooksSteps1();
 
-    @DataProvider(name = "ISBNdataProvider")
+    @DataProvider(name = "Homework1.ISBNdataProvider")
     public Object[][] provideISBNData() {
         List<Map<String, Object>> books = getBooksSteps.getBooks();
 

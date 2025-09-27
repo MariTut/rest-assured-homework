@@ -1,7 +1,6 @@
+package Homework1;
 
 public class Constants {
-
-
 
     public static final String jsonRequest = """
                                   {
@@ -13,4 +12,9 @@ public class Constants {
                 "complete": true
                        }
                 """;
-}
+    public static final String
+            BOOKING_BASE_URL = "https://restful-booker.herokuapp.com",
+            BOOKSTORE_BASE_URL = "https://bookstore.toolsqa.com",
+            DRIVER_BASE_URL = "https://api.jolpi.ca/ergast/f1/2025/drivers",
+            PETSTORE_BASE_URL = "https://petstore.swagger.io/v2";
+    }
