@@ -36,9 +36,7 @@ public class EmployeeTests {
 
         GetEmployeeByIdRequest getEmployeeByIdRequest = stepsGetEmp.createRequest(idForDB);
         String requestID = stepsGetEmp.marshaling(getEmployeeByIdRequest);
-
         String response = stepsGetEmp.sendRequestAndGetResponse(requestID);
-
         GetEmployeeByIdResponse getEmployeeByIdResponse = stepsGetEmp.unmarshaling(response);
 
         Employee getemployee = employeeMapper.getEmployeeById(idForDB);
@@ -50,17 +48,15 @@ public class EmployeeTests {
     @Test(priority = 2)
     public void updateFromService() throws DatatypeConfigurationException {
         updatedEmployee = stepsUpdate.createUpdatedEmployee(updatedEmployee, idForDB);
+
         UpdateEmployeeRequest updateEmployeeRequest = stepsUpdate.createRequestUpdate(updatedEmployee);
         String xmlRequest = stepsUpdate.marshaling(updateEmployeeRequest);
         stepsUpdate.sendUpdateRequestAndGetResponse(xmlRequest);
 
         GetEmployeeByIdRequest getEmployeeByIdRequest = stepsUpdateDB.createRequest(idForDB);
-
         String requestID = stepsUpdateDB.marshaling(getEmployeeByIdRequest);
         String responseAfterUpdate = stepsUpdateDB.sendRequestAndGetResponse(requestID);
-
         GetEmployeeByIdResponse getEmployeeByIdResponse = stepsGetEmp.unmarshaling(responseAfterUpdate);
-
 
         Employee dbEmployee = employeeMapper.getEmployeeById(idForDB);
         assertThat(dbEmployee.getName(), equalTo(getEmployeeByIdResponse.getEmployeeInfo().getName()));
@@ -74,11 +70,10 @@ public class EmployeeTests {
         int numb = employeeMapper.updateEmployeeById(updatedEmployeeBYdb);
 
         assertThat(numb, equalTo(1));
-        GetEmployeeByIdRequest getEmployeeByIdRequest = stepsUpdateDB.createRequest(idForDB);
 
+        GetEmployeeByIdRequest getEmployeeByIdRequest = stepsUpdateDB.createRequest(idForDB);
         String requestID = stepsUpdateDB.marshaling(getEmployeeByIdRequest);
         String response = stepsUpdateDB.sendRequestAndGetResponse(requestID);
-
         GetEmployeeByIdResponse getEmployeeByIdResponse = stepsGetEmp.unmarshaling(response);
 
         Employee updatedEmployee = employeeMapper.getEmployeeById(idForDB);
