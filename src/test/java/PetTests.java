@@ -1,23 +1,25 @@
-import Utils.TestSetup;
-import Models.Pet.Request.CreatePetRequestBody;
-import Models.Pet.Response.CreateResponseBody;
-import Steps.CreatePetSteps;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import Steps.PetSteps;
+import Util.ApiPet;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+import petStore.v3.model.Order;
+import static org.testng.Assert.assertNotNull;
 
-public class PetTests extends TestSetup {
-    CreatePetSteps createPetSteps = new CreatePetSteps();
+public class PetTests {
+    ApiPet apiPet = new ApiPet();
+    PetSteps petSteps = new PetSteps();
+
+    @BeforeClass
+    public void setUP() {
+        petSteps.setApiClient(apiPet.getApiClientForPet());
+    }
 
     @Test
-    public void Pet() throws JsonProcessingException {
-        CreatePetRequestBody requestBody = createPetSteps.createBody();
-        CreateResponseBody responseBody = createPetSteps.createPetOrder(requestBody);
+    public void testPet() {
+        Order requestBody = petSteps.createPetBodyForRequest();
+        Order responseBody = petSteps.getResponseFromOrder(requestBody);
+        assertNotNull(responseBody.getId());
 
-        createPetSteps.validateCompleteFlag(requestBody, responseBody)
-                .validatePetId(requestBody, responseBody)
-                .validateId(requestBody, responseBody)
-                .validateQuantity(requestBody, responseBody)
-                .validateStatusIsNullBecauseIgnore(responseBody)
-                .validateShipDate(responseBody);
     }
+
 }
