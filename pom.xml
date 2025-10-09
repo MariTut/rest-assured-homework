@@ -21,6 +21,16 @@
       <version>7.10.2</version>
     </dependency>
     <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.3.232</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mybatis</groupId>
+      <artifactId>mybatis</artifactId>
+      <version>3.5.19</version>
+    </dependency>
+    <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>rest-assured</artifactId>
       <version>5.4.0</version>
@@ -66,7 +76,6 @@
       <artifactId>javafaker</artifactId>
       <version>1.0.2</version>
     </dependency>
-
     <dependency>
       <groupId>org.apache.cxf.xjcplugins</groupId>
       <artifactId>cxf-xjc-ts</artifactId>
@@ -87,14 +96,37 @@
       <artifactId>allure-testng</artifactId>
       <version>2.24.0</version>
     </dependency>
-
     <dependency>
       <groupId>io.qameta.allure</groupId>
       <artifactId>allure-rest-assured</artifactId>
       <version>2.24.0</version>
     </dependency>
-
+    <dependency>
+      <groupId>org.openapitools</groupId>
+      <artifactId>jackson-databind-nullable</artifactId>
+      <version>0.2.6</version>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.42</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-annotations</artifactId>
+      <version>2.15.2</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+      <version>2.20.0</version>
+    </dependency>
   </dependencies>
+
+
+
+
 
   <build>
     <plugins>
@@ -104,22 +136,60 @@
         <version>4.0.4</version>
         <executions>
           <execution>
-            <id>generate-sources</id>
+            <id>generate-RestAndSoap.steps.soap-sources</id>
             <phase>generate-sources</phase>
+            <goals>
+              <goal>wsdl2java</goal>
+            </goals>
             <configuration>
               <sourceRoot>${project.build.directory}/generated-sources</sourceRoot>
               <wsdlOptions>
                 <wsdlOption>
                   <wsdl>${project.basedir}/src/main/resources/employee.wsdl</wsdl>
+                  <extraargs>
+                    <extraarg>-xjc-Xfluent-api</extraarg>
+                  </extraargs>
                 </wsdlOption>
               </wsdlOptions>
             </configuration>
-            <goals>
-              <goal>wsdl2java</goal>
-            </goals>
           </execution>
         </executions>
       </plugin>
+
+      <plugin>
+        <groupId>org.openapitools</groupId>
+        <artifactId>openapi-generator-maven-plugin</artifactId>
+        <version>7.16.0</version>
+        <executions>
+          <execution>
+            <id>generate-spring-security-client-api-code</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <inputSpec>${project.basedir}/src/main/resources/api-docs.yaml</inputSpec>
+
+              <invokerPackage>api_docs.invoker</invokerPackage>
+              <apiPackage>api_docs.api</apiPackage>
+              <modelPackage>api_docs.model</modelPackage>
+
+              <generatorName>java</generatorName>
+              <generateApiTests>false</generateApiTests>
+              <generateModelTests>false</generateModelTests>
+              <skipValidateSpec>true</skipValidateSpec>
+              <configOptions>
+                <identifierNamingConvention>original</identifierNamingConvention>
+                <library>rest-assured</library>
+                <serializationLibrary>jackson</serializationLibrary>
+                <useJakartaEe>true</useJakartaEe>
+              </configOptions>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+
     </plugins>
   </build>
 
